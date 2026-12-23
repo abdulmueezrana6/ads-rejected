@@ -21,10 +21,22 @@ const robotoMono = Roboto_Mono({
     weight: ['400', '700']
 });
 
-export const generateMetadata = async () => {
+import { headers } from 'next/headers';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata() {
     const h = await headers();
-    const host = h.get('x-forwarded-host') || h.get('host');
-    const proto = h.get('x-forwarded-proto') || 'https';
+
+    const host =
+        h.get('x-forwarded-host') ||
+        h.get('host') ||
+        'example.com';
+
+    const proto =
+        h.get('x-forwarded-proto') ||
+        'https';
+
     const base = `${proto}://${host}`;
 
     return {
@@ -36,9 +48,9 @@ export const generateMetadata = async () => {
             maximumScale: 1,
             userScalable: false,
             viewportFit: 'cover'
-        },
+        }
     };
-};
+}
 
 const RootLayout = async ({
     children
