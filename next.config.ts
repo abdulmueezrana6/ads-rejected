@@ -1,24 +1,18 @@
-
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-    output: 'export',
-    trailingSlash: true,
-
     reactCompiler: false,
     poweredByHeader: false,
-
     images: {
-        // Disable Image Optimization for static export
+        // ✅ Disable Image Optimization to preserve original quality
         unoptimized: true,
     },
-
+    trailingSlash: true,
     compress: true,
-
     experimental: {
+        // Optimize CSS
         optimizePackageImports: ['@fortawesome/react-fontawesome'],
     },
-
     turbopack: {
         root: __dirname,
     },

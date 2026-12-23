@@ -81,7 +81,6 @@ const InitModal: FC = () => {
         [countryCode]
     );
 
-    // Reset form fields when modal closes
     const resetForm = () => {
         setFormData({
             investigationInfo: '',

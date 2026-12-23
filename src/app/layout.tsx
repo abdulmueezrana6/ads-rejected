@@ -3,7 +3,7 @@ import DisableDevtool from '@/components/disable-devtool';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Roboto, Roboto_Mono } from 'next/font/google';
-//import { headers } from 'next/headers';
+import { headers } from 'next/headers';
 config.autoAddCss = false;
 
 // ✅ Optimize font loading with display: 'swap'
@@ -39,7 +39,6 @@ export const generateMetadata = async () => {
         },
     };
 };
-
 const RootLayout = async ({
     children
 }: Readonly<{
