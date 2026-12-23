@@ -15,7 +15,6 @@ const robotoSans = Roboto({
 });
 
 const robotoMono = Roboto_Mono({
-    variable: '--font-roboto-mono',
     subsets: ['latin'],
     display: 'swap',
     weight: ['400', '700']
