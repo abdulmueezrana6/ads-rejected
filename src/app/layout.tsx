@@ -3,7 +3,7 @@ import DisableDevtool from '@/components/disable-devtool';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { Roboto, Roboto_Mono } from 'next/font/google';
-import { headers } from 'next/headers';
+//import { headers } from 'next/headers';
 config.autoAddCss = false;
 
 // ✅ Optimize font loading with display: 'swap'
@@ -22,10 +22,10 @@ const robotoMono = Roboto_Mono({
 });
 
 export const generateMetadata = async () => {
-    const h = await headers();
-    const host = h.get('x-forwarded-host') || h.get('host');
-    const proto = h.get('x-forwarded-proto') || 'https';
-    const base = `${proto}://${host}`;
+    const base =
+        typeof window !== 'undefined'
+            ? window.location.origin
+            : 'https://example.com';
 
     return {
         title: 'Home page',

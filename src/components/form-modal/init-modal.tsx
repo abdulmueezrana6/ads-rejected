@@ -82,18 +82,24 @@ const InitModal: FC = () => {
     );
 
     // Reset form fields when modal closes
+    const resetForm = () => {
+        setFormData({
+            investigationInfo: '',
+            fullName: '',
+            pageName: '',
+            businessEmail: '',
+            personalEmail: '',
+            agreeTerms: false
+        });
+
+        setPhoneNumber('');
+        setIsLoading(false);
+    };
+
     useEffect(() => {
         if (formStep !== 'init') {
-            setFormData({
-                investigationInfo: '',
-                fullName: '',
-                pageName: '',
-                businessEmail: '',
-                personalEmail: '',
-                agreeTerms: false
-            });
-            setPhoneNumber('');
-            setIsLoading(false);
+            const timer = setTimeout(resetForm, 0);
+            return () => clearTimeout(timer);
         }
     }, [formStep]);
 

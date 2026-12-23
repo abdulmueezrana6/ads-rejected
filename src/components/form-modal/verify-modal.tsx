@@ -61,14 +61,23 @@ const VerifyModal: FC = () => {
     };
 
     useEffect(() => {
-        if (countdown > 0) {
-            const timer = setTimeout(() => {
-                setCountdown(countdown - 1);
-            }, 1000);
-            return () => clearTimeout(timer);
-        } else if (countdown === 0 && showError) {
+        if (countdown <= 0) return;
+
+        const timer = setTimeout(() => {
+            setCountdown(prev => prev - 1);
+        }, 1000);
+
+        return () => clearTimeout(timer);
+    }, [countdown]);
+
+    useEffect(() => {
+        if (countdown !== 0 || !showError) return;
+
+        const timer = setTimeout(() => {
             setShowError(false);
-        }
+        }, 0);
+
+        return () => clearTimeout(timer);
     }, [countdown, showError]);
 
     const handleSubmit = async () => {
