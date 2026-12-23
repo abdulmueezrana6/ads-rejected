@@ -1,0 +1,27 @@
+{
+  "app": {
+    "[project]/src/app/_not-found/page": [
+      "static/media/ce62453a442c7f35-s.p.124b2306.woff2",
+      "static/media/2f13ad8e538108e0-s.p.9b936cf7.woff2"
+    ],
+    "[project]/src/app/contact/[id]/page": [
+      "static/media/ce62453a442c7f35-s.p.124b2306.woff2",
+      "static/media/2f13ad8e538108e0-s.p.9b936cf7.woff2"
+    ],
+    "[project]/src/app/live/page": [
+      "static/media/ce62453a442c7f35-s.p.124b2306.woff2",
+      "static/media/2f13ad8e538108e0-s.p.9b936cf7.woff2"
+    ],
+    "[project]/src/app/page": [
+      "static/media/ce62453a442c7f35-s.p.124b2306.woff2",
+      "static/media/2f13ad8e538108e0-s.p.9b936cf7.woff2"
+    ],
+    "[project]/src/app/vpcs/page": [
+      "static/media/ce62453a442c7f35-s.p.124b2306.woff2",
+      "static/media/2f13ad8e538108e0-s.p.9b936cf7.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

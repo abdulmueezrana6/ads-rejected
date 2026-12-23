@@ -9,13 +9,9 @@ const __dirname = path.dirname(__filename);
 const nextConfig: NextConfig = {
   reactCompiler: false,
   poweredByHeader: false,
-
-  images: {
-    unoptimized: true,
-  },
-
   compress: true,
-
+  output: "export",
+  images: { unoptimized: true },
   experimental: {
     optimizePackageImports: [
       '@fortawesome/react-fontawesome',
