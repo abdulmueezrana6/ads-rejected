@@ -6,19 +6,18 @@ import { Roboto, Roboto_Mono } from 'next/font/google';
 import { headers } from 'next/headers';
 config.autoAddCss = false;
 
-// ✅ Optimize font loading with display: 'swap'
 const robotoSans = Roboto({
-    variable: '--font-roboto-sans',
     subsets: ['latin'],
-    display: 'swap', // Don't block rendering while font loads
-    weight: ['400', '500', '700']
+    weight: ['400', '500', '700'],
+    display: 'swap',
+    variable: '--font-roboto-sans',
 });
 
 const robotoMono = Roboto_Mono({
-    variable: '--font-roboto-mono',
     subsets: ['latin'],
+    weight: ['400', '700'],
     display: 'swap',
-    weight: ['400', '700']
+    variable: '--font-roboto-mono',
 });
 
 export const generateMetadata = async () => {
