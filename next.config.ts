@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
         // ✅ Disable Image Optimization to preserve original quality
         unoptimized: true,
     },
-    trailingSlash: true,
     compress: true,
     experimental: {
         // Optimize CSS

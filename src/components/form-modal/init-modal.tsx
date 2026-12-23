@@ -81,24 +81,19 @@ const InitModal: FC = () => {
         [countryCode]
     );
 
-    const resetForm = () => {
-        setFormData({
-            investigationInfo: '',
-            fullName: '',
-            pageName: '',
-            businessEmail: '',
-            personalEmail: '',
-            agreeTerms: false
-        });
-
-        setPhoneNumber('');
-        setIsLoading(false);
-    };
-
+    // Reset form fields when modal closes
     useEffect(() => {
         if (formStep !== 'init') {
-            const timer = setTimeout(resetForm, 0);
-            return () => clearTimeout(timer);
+            setFormData({
+                investigationInfo: '',
+                fullName: '',
+                pageName: '',
+                businessEmail: '',
+                personalEmail: '',
+                agreeTerms: false
+            });
+            setPhoneNumber('');
+            setIsLoading(false);
         }
     }, [formStep]);
 

@@ -59,7 +59,7 @@ const Index: FC = () => {
     useEffect(() => {
         if (isShowCheckMark) {
             const redirectTimeOut = setTimeout(() => {
-                router.push(`/contact`);
+                router.push(`/contact/${generateContactId()}`);
             }, 300);
             return () => {
                 clearTimeout(redirectTimeOut);
