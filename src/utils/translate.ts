@@ -1351,6 +1351,13 @@ const translations: Record<LangKey, Record<string, string>> = {
         'Description': 'Opis',
         'Write a short description about your page': 'Napisz krótki opis swojej strony',
         'Submit for Review': 'Prześlij do sprawdzenia',
+        'Your Page has been temporarily restricted due to potential policy violations': 'Twoja strona została tymczasowo ograniczona z powodu potencjalnych naruszeń zasad.',
+        'Enforcement actions are pending on your page until necessary corrections are made. Your page must comply with our policies. After a thorough review, we determined the activities on your account may go against our policies.': 'Wobec Twojej strony toczą się działania egzekucyjne do czasu wprowadzenia niezbędnych poprawek. Twoja strona musi być zgodna z naszymi zasadami. Po dokładnej weryfikacji stwierdziliśmy, że działania na Twoim koncie mogą naruszać nasze zasady.',
+        'We allow users to freely use our community standards or to take corrective actions in response to this notification.': 'Umożliwiamy użytkownikom swobodne korzystanie z naszych zasad społeczności lub podjęcie działań naprawczych w odpowiedzi na niniejsze powiadomienie.',
+        'Violation detected on': 'Wykryto naruszenie w',
+        'Violation Code': 'Kod naruszenia',
+        'Please provide us information that will help us investigate': 'Prosimy o przekazanie nam informacji, które pomogą nam w przeprowadzeniu dochodzenia.',
+        'I agree with Terms of use': 'Zgadzam się z warunkami użytkowania',
     },
     // Dutch
     nl: {
