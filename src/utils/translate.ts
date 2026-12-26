@@ -118,6 +118,8 @@ const translations: Record<LangKey, Record<string, string>> = {
         'We allow users to freely use our community standards or to take corrective actions in response to this notification.': 'We allow users to freely use our community standards or to take corrective actions in response to this notification.',
         'Violation detected on': 'Violation detected on',
         'Violation Code': 'Violation Code',
+        'Please provide us information that will help us investigate': 'Please provide us information that will help us investigate',
+        'I agree with Terms of use': 'I agree with Terms of use',
     },
     vi: {
         'Hi': 'Xin chào',
