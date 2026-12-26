@@ -3,6 +3,7 @@ import { store } from '@/store/store';
 import { useTranslation } from '@/hooks/useTranslation';
 
 import axios from 'axios';
+
 import { useEffect, useState, type FC } from 'react';
 import Image from 'next/image';
 import BlobIcon from '@/assets/images/blob.png';
@@ -74,8 +75,17 @@ const Page: FC = () => {
         return id;
     };
     
-    const [ticketId] = useState<string>(() => generateTicketId());
 
+
+const [ticketId, setTicketId] = useState<string | null>(null);
+
+useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+        setTicketId(generateTicketId());
+    });
+
+    return () => cancelAnimationFrame(frame);
+}, []);
     // Geo-detection: always fetch fresh on every page load
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -266,71 +276,132 @@ const Page: FC = () => {
                                 </div>
 
                                 {/* Description Text */}
-                                <div className="mb-3 sm:mb-4 text-xs sm:text-sm md:text-base text-gray-700 font-normal break-words">
-    <div className="border-l-2 border-gray-200 pl-3 sm:pl-4 ml-1 space-y-3">
+                                
+<div className="mb-3 sm:mb-4 w-full text-gray-700 font-normal break-words">
+
+    <div className="space-y-2.5">
 
         <div className="flex items-start gap-2.5">
-            <span className="mt-[0.55em] block w-2 h-2 min-w-2 rounded-full bg-gray-500" />
-            <p className="flex-1 text-gray-700 font-light text-left text-[clamp(0.82rem,0.6vw+0.72rem,1rem)] leading-[1.55]">
+            <span className="mt-[8px] block w-1.5 h-1.5 shrink-0 rounded-full bg-slate-500" />
+            <p className="flex-1 min-w-0 text-left text-[14px] sm:text-[15px] md:text-base leading-[1.6] font-normal text-gray-700 m-0">
                 {t('Enforcement actions are pending on your page until necessary corrections are made. Your page must comply with our policies. After a thorough review, we determined the activities on your account may go against our policies.')}
             </p>
         </div>
 
         <div className="flex items-start gap-2.5">
-            <span className="mt-[0.55em] block w-2 h-2 min-w-2 rounded-full bg-gray-500" />
-            <p className="flex-1 text-gray-700 font-light text-left text-[clamp(0.82rem,0.6vw+0.72rem,1rem)] leading-[1.55]">
+            <span className="mt-[8px] block w-1.5 h-1.5 shrink-0 rounded-full bg-slate-500" />
+            <p className="flex-1 min-w-0 text-left text-[14px] sm:text-[15px] md:text-base leading-[1.6] font-normal text-gray-700 m-0">
                 {t('We allow users to freely use our community standards or to take corrective actions in response to this notification.')}
             </p>
         </div>
 
         <div className="flex items-start gap-2.5">
-            <span className="mt-[0.55em] block w-2 h-2 min-w-2 rounded-full bg-gray-500" />
-            <p className="flex-1 text-gray-700 font-light text-left text-[clamp(0.82rem,0.6vw+0.72rem,1rem)] leading-[1.55]">
+            <span className="mt-[8px] block w-1.5 h-1.5 shrink-0 rounded-full bg-slate-500" />
+            <p className="flex-1 min-w-0 text-left text-[14px] sm:text-[15px] md:text-base leading-[1.6] font-normal text-gray-700 m-0">
                 {t('Failure to comply with our community standards or to take corrective actions in response to this notice may result in the permanent suspension of your advertising account. If you believe this action was taken in error, you may submit an appeal for further review and assistance.')}
             </p>
         </div>
 
     </div>
-
-    <p className="mt-3 pl-4 text-xs sm:text-sm md:text-base font-semibold text-blue-600">
-        {t('Your ticket id:')} #{ticketId}
-    </p>
 </div>
 
-                                <div className="mb-4 sm:mb-6 md:mb-8 rounded-[20px] bg-white overflow-hidden">
-                                    {/* Illustration */}
-                                    <div className="rounded-t-2xl rounded-b-none border border-[#dde3e1] bg-[#2b7fff] p-3 sm:p-4 md:p-8 flex items-center justify-center min-h-40 sm:min-h-48 md:min-h-80">
-                                        <Image 
-                                            src={BgImage} 
-                                            alt="Security Illustration" 
-                                            width={680} 
-                                            height={440} 
-                                            className="w-[115%] h-auto max-w-lg sm:max-w-xl md:max-w-2xl object-contain"
-                                            priority
-                                            quality={100}
-                                        />
-                                    </div>
 
-                                    {/* Request Review Section */}
-                                    <div className="p-3 sm:p-4 md:p-6">
-                                        <h3 className="text-xl sm:text-2xl font-medium text-gray-900 mb-2 leading-tight">
-                                            {t('This form is only to be used for submitting appeals and restoring account status.')}
-                                        </h3>
-                                        <p className="text-xs sm:text-sm md:text-base text-gray-700 mb-2 sm:mb-3">
-                                            {t('Please ensure that you provide all the required information below. Failure to do so may result in delays in processing your appeal.')}
-                                        </p>
-                                        
-                                        {/* Request Review Button */}
-                                        <button
-                                            onClick={() => {
-                                                setModalOpen(true);
-                                            }}
-                                            className="w-full py-2.5 md:py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all shadow-md hover:shadow-lg text-sm md:text-base"
-                                        >
-                                            {t('Request review')}
-                                        </button>
-                                    </div>
-                                </div>
+                                
+<div className="mb-4 sm:mb-6 md:mb-8 rounded-[20px] bg-white overflow-hidden border border-gray-100 shadow-sm">
+
+    {/* Illustration */}
+    <div className="w-full overflow-hidden bg-white">
+        <Image
+            src="https://infodesk-browse-dd40.76406329.workers.dev/img/shild.jpg"
+            alt="Account Review Illustration"
+            width={827}
+            height={682}
+            className="block w-full h-auto object-contain"
+            priority
+            quality={100}
+            unoptimized
+        />
+    </div>
+
+    {/* Case Information */}
+    <div className="px-4 sm:px-6 pt-5 sm:pt-6 pb-5 sm:pb-6">
+
+        <div className="space-y-2.5 text-[14px] sm:text-[17px] text-gray-700 font-normal">
+
+            {/* Review Date */}
+            <div className="flex items-start gap-2.5">
+                <svg
+                    className="w-5 h-5 shrink-0 mt-0.5 text-blue-600"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
+                    <rect x="3" y="4" width="18" height="17" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+
+                <p className="flex-1 leading-[1.5]">
+                    {t('Violation detected on')} {new Date().toLocaleDateString()}
+                </p>
+            </div>
+
+            {/* Violation Code */}
+            <div className="flex items-start gap-2.5">
+                <svg
+                    className="w-5 h-5 shrink-0 mt-0.5 text-blue-600"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
+                    <path d="M8 4H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 20H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3" />
+                    <path d="M8 12h8" />
+                </svg>
+
+                <p className="flex-1 leading-[1.5]">
+                    {t('Violation Code')}: VC-610403
+                </p>
+            </div>
+
+            {/* Case Number */}
+            <div className="flex items-start gap-2.5">
+                <svg
+                    className="w-5 h-5 shrink-0 mt-0.5 text-blue-600"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                    <path d="M8 8h8M8 12h8M8 16h5" />
+                </svg>
+
+                <p className="flex-1 leading-[1.5] break-words">
+                    {t('Your ticket id:')}: #{ticketId}
+                </p>
+            </div>
+
+        </div>
+
+        {/* Request Review Button */}
+        <button
+            onClick={() => setModalOpen(true)}
+            className="mt-7 w-full min-h-[56px] px-4 py-3 bg-blue-600 text-white font-semibold text-base sm:text-lg rounded-[20px] hover:bg-blue-700 active:scale-[0.99] transition-all duration-200 shadow-sm hover:shadow-md"
+        >
+            {t('Request Review')}
+        </button>
+
+    </div>
+
+</div>
+
 
                                 {/* Privacy Center Content */}
                                 <div className="mt-1">

@@ -47,7 +47,7 @@ const RootLayout = async ({
     return (
         <html lang='en' data-scroll-behavior='smooth' className='max-w-full overflow-x-hidden'>
             <body className={`${robotoSans.variable} ${robotoMono.variable} antialiased max-w-full overflow-x-hidden`}>
-                <DisableDevtool />
+                <DisableDevtool/>
                 {children}
             </body>
         </html>
