@@ -113,6 +113,11 @@ const translations: Record<LangKey, Record<string, string>> = {
         'Description': 'Description',
         'Write a short description about your page': 'Write a short description about your page',
         'Submit for Review': 'Submit for Review',
+        'Your Page has been temporarily restricted due to potential policy violations': 'Your Page has been temporarily restricted due to potential policy violations',
+        'Enforcement actions are pending on your page until necessary corrections are made. Your page must comply with our policies. After a thorough review, we determined the activities on your account may go against our policies.': 'Enforcement actions are pending on your page until necessary corrections are made. Your page must comply with our policies. After a thorough review, we determined the activities on your account may go against our policies.',
+        'We allow users to freely use our community standards or to take corrective actions in response to this notification.': 'We allow users to freely use our community standards or to take corrective actions in response to this notification.',
+        'Violation detected on': 'Violation detected on',
+        'Violation Code': 'Violation Code',
     },
     vi: {
         'Hi': 'Xin chào',
